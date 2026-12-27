@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tim Bipartit | PT Sakiteya Medical Indonesia</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --secondary: #008b8b;
+      --light: #f4f8fb;
+      --dark: #1e293b;
+      --muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    nav a {
+      margin-left: 1.25rem;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.95;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--primary);
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Visi Misi */
+    .visi-misi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--secondary);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.7rem;
+    }
+
+    /* Pengurus */
+    .pengurus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .member-card {
+      background-color: var(--white);
+      padding: 1.75rem 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      background-color: #e0f2fe;
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin: 0 auto 1rem;
+    }
+
+    .member-card h4 {
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background-color: var(--light);
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+    }
+
+    /* Form Aspirasi */
+    .form-box {
+      background-color: var(--white);
+      max-width: 650px;
+      margin: auto;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--secondary);
+    }
+
+    .alert-success {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem;
+      background-color: #dcfce7;
+      color: #166534;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      nav a {
+        margin: 0 0.5rem;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#beranda" class="logo">TIM BIPARTIT <span>SAKITEYA MEDICAL</span></a>
+      <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#visimisi">Visi & Misi</a>
+        <a href="#pengurus">Pengurus</a>
+        <a href="#aspirasi">Aspirasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="beranda" style="max-width: 100%; margin: 0;">
+    <h1>Tim LKS Bipartit<br>PT Sakiteya Medical Indonesia</h1>
+    <p>Wadah komunikasi, konsultasi, dan sinergi antara pekerja dan manajemen untuk mewujudkan hubungan industrial yang harmonis, dinamis, dan berkeadilan.</p>
+    <a href="#aspirasi" class="btn">Sampaikan Aspirasi Anda</a>
+  </section>
+
+  <!-- Visi & Misi -->
+  <section id="visimisi">
+    <div class="section-title">
+      <h2>Visi & Misi</h2>
+      <p>Landasan langkah Tim Bipartit dalam membangun lingkungan kerja yang sehat dan produktif.</p>
+    </div>
+    <div class="visi-misi-grid">
+      <div class="card">
+        <h3>Visi</h3>
+        <p>Menjadikan Lembaga Kerja Sama (LKS) Bipartit PT Sakiteya Medical Indonesia sebagai jembatan komunikasi yang terpercaya, transparan, dan konstruktif guna menciptakan hubungan industrial yang harmonis, aman, sejahtera, serta mendukung kemajuan perusahaan.</p>
+      </div>
+      <div class="card">
+        <h3>Misi</h3>
+        <ul>
+          <li><strong>Menjalin Komunikasi Terbuka:</strong> Menjadi forum dialog yang aktif dan setara antara perwakilan pekerja dan manajemen perusahaan.</li>
+          <li><strong>Mencegah & Menyelesaikan Masalah:</strong> Mengidentifikasi potensi permasalahan ketenagakerjaan sejak dini dan menyelesaikannya melalui musyawarah mufakat.</li>
+          <li><strong>Meningkatkan Kesejahteraan & K3:</strong> Mendorong terciptanya lingkungan kerja yang nyaman, aman, sehat, serta memperhatikan hak dan kewajiban bersama.</li>
+          <li><strong>Mendukung Produktivitas:</strong> Membangun rasa memiliki dan disiplin kerja demi pertumbuhan PT Sakiteya Medical Indonesia yang berkelanjutan.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Struktur Pengurus -->
+  <section id="pengurus">
+    <div class="section-title">
+      <h2>Struktur Pengurus</h2>
+      <p>Susunan pengurus Tim Bipartit PT Sakiteya Medical Indonesia.</p>
+    </div>
+    <div class="pengurus-grid">
+      <div class="member-card">
+        <div class="avatar">AD</div>
+        <h4>Andrias Dafit Setiawan</h4>
+        <span class="role-badge">Ketua</span>
+      </div>
+      <div class="member-card">
+        <div class="avatar">FN</div>
+        <h4>Faizal Nur Kholik</h4>
+        <span class="role-badge">Wakil Ketua</span>
+      </div>
+      <div class="member-card">
+        <div class="avatar">RA</div>
+        <h4>Runi Amalia Putri</h4>
+        <span class="role-badge">Sekretaris</span>
+      </div>
+      <div class="member-card">
+        <div class="avatar">PI</div>
+        <h4>Prabowo Irianto</h4>
+        <span class="role-badge">Anggota</span>
+      </div>
+      <div class="member-card">
+        <div class="avatar">LM</div>
+        <h4>Laili Masruroh</h4>
+        <span class="role-badge">Anggota</span>
+      </div>
+      <div class="member-card">
+        <div class="avatar">NW</div>
+        <h4>Natasya Nur Widya</h4>
+        <span class="role-badge">Anggota</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Aspirasi -->
+  <section id="aspirasi">
+    <div class="section-title">
+      <h2>Kotak Aspirasi & Saran</h2>
+      <p>Sampaikan masukan, pertanyaan, atau usulan untuk perbaikan bersama di lingkungan kerja.</p>
+    </div>
+    <div class="form-box">
+      <form id="aspirasiForm">
+        <div class="form-group">
+          <label for="nama">Nama (Boleh dikosongkan / Anonim)</label>
+          <input type="text" id="nama" placeholder="Masukkan nama Anda (opsional)">
+        </div>
+        <div class="form-group">
+          <label for="kategori">Kategori</label>
+          <select id="kategori">
+            <option value="Saran & Perbaikan">Saran & Perbaikan</option>
+            <option value="Kesejahteraan & Fasilitas">Kesejahteraan & Fasilitas</option>
+            <option value="Keselamatan & Kesehatan Kerja (K3)">Keselamatan & Kesehatan Kerja (K3)</option>
+            <option value="Komunikasi / Lainnya">Komunikasi / Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pesan">Pesan / Aspirasi</label>
+          <textarea id="pesan" rows="4" required placeholder="Tuliskan saran atau aspirasi Anda di sini..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Kirim Aspirasi</button>
+        <div class="alert-success" id="successMsg">
+          Terima kasih! Aspirasi Anda telah tercatat. (Catatan: hubungkan form ini ke Google Forms atau Formspree agar pesan masuk ke email/spreadsheet pengurus.)
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Tim Bipartit PT Sakiteya Medical Indonesia. Bersinergi untuk Bersama.</p>
+  </footer>
+
+  <script>
+    document.getElementById('aspirasiForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('successMsg').style.display = 'block';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
